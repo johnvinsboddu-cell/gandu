@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2 style="text-align:center;">Admin Panel - Add Celebrity</h2>
+
+  <form method="POST" action="{{ url_for('admin') }}" style="background:white; max-width:500px; margin:auto; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <label>Celebrity Name</label>
+    <input type="text" name="name" required>
+
+    <label>Profession</label>
+    <input type="text" name="profession" required>
+
+    <label>Age</label>
+    <input type="text" name="age">
+
+    <label>Birthdate</label>
+    <input type="text" name="birthdate">
+
+    <label>Birthplace</label>
+    <input type="text" name="birthplace">
+
+    <label>Awards / Achievements</label>
+    <textarea name="awards" rows="2"></textarea>
+
+    <label>Biography</label>
+    <textarea name="bio" rows="4" required></textarea>
+
+    <label>Movies (comma separated)</label>
+    <textarea name="movies" rows="3"></textarea>
+
+    <label>Image URL</label>
+    <input type="text" name="image">
+
+    <button type="submit">Save</button>
+  </form>
+
+  <!-- List of Celebrities with Delete Option -->
+  {% if celebrities %}
+    <h3 style="margin-top:40px; text-align:center;">All Celebrities</h3>
+    <ul style="list-style:none; padding:0; max-width:600px; margin:auto;">
+      {% for c in celebrities %}
+      <li style="background:#fff; margin:10px 0; padding:15px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>{{ c.name }}</strong> — {{ c.profession }}
+        </div>
+        <form method="POST" action="{{ url_for('delete_celebrity', index=loop.index0) }}">
+          <button type="submit" style="background:#e74c3c; color:white; border:none; padding:6px 10px; border-radius:5px; cursor:pointer;">Delete</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}
